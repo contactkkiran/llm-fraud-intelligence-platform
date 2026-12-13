@@ -1,0 +1,36 @@
+Interview Question: What is declarative_base() in SQLAlchemy?
+
+Interview one-line answer:
+
+"declarative_base() creates a base class that allows us to define SQLAlchemy ORM models
+ as Python classes, which SQLAlchemy maps to relational database tables."
+
+SQLAlchemy ORM model defines the database table structure using Python declarations instead of manually writing SQL CREATE TABLE statements.
+
+For example, you declare:
+class Transaction(Base):    __tablename__ = "transactions"    id = Column(Integer, primary_key=True)    transaction_id = Column(String)    customer_id = Column(String)
+
+
+
+SQLAlchemy understands this structure and can generate an equivalent SQL query:
+CREATE TABLE transactions (
+    id INTEGER PRIMARY KEY,
+    transaction_id VARCHAR,
+    customer_id VARCHAR
+);
+
+
+How it works
+1. You define the table structure using Python classes.
+2. SQLAlchemy registers the structure in Base.metadata.
+3. SQLAlchemy generates SQL statements based on that metadata.
+4. PostgreSQL executes those statements when you explicitly create the tables.
+Important distinction:
+- models.py → Defines table structure.
+- Base.metadata.create_all(engine) → Creates the actual tables.
+- INSERT, UPDATE, DELETE, SELECT → Perform database operations on the data.
+So, remember this interview answer:
+
+"SQLAlchemy ORM allows us to define database tables using Python classes.
+It translates these model definitions and ORM operations into SQL queries,
+ which are executed against the underlying relational database."
